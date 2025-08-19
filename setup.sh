@@ -17,6 +17,11 @@ fi
 
 echo "✅ Prerequisites check passed"
 
+# Warn if PERPLEXITY_API_KEY is not set in the environment
+if [ -z "$PERPLEXITY_API_KEY" ]; then
+    echo "⚠️  PERPLEXITY_API_KEY is not set in your environment. A placeholder will be written to backend/.env. Update it with your real key."
+fi
+
 # Install dependencies
 echo "📦 Installing dependencies..."
 npm run install:all
@@ -36,7 +41,7 @@ JWT_SECRET=notetrix_super_secret_jwt_key_change_in_production
 JWT_EXPIRES_IN=7d
 
 # Perplexity AI Configuration
-PERPLEXITY_API_KEY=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
+PERPLEXITY_API_KEY=${PERPLEXITY_API_KEY:-your_perplexity_api_key_here}
 
 # CORS Configuration
 CORS_ORIGIN=http://localhost:3000
@@ -47,6 +52,9 @@ RATE_LIMIT_MAX_REQUESTS=100
 EOF
 
 echo "✅ Environment file created"
+
+# Restrict permissions on the backend .env file
+chmod 600 backend/.env 2>/dev/null || true
 
 # Setup database
 echo "🗄️  Setting up database..."
